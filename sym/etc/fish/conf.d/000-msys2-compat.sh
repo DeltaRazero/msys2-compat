@@ -61,3 +61,10 @@ end
 if not contains /opt/msys2-compat/bin $PATH
   set -gx PATH /opt/msys2-compat/bin $PATH
 end
+
+# Check /tmp for cleanup every hour (60 minutes) upon shell logon. Cleanup items
+# that are older than 3 days.
+if not test -f /tmp/.msys2-compat-tmp-cleanup; or test -n (find /tmp/.msys2-compat-tmp-cleanup -mmin +60 2>/dev/null | string collect)
+  touch /tmp/.msys2-compat-tmp-cleanup
+  find /tmp -mindepth 1 -not -name '.msys2-compat-tmp-cleanup' -mtime +3 -delete
+end

@@ -61,3 +61,10 @@ LOCALAPPDATA=$(cygpath -u "$LOCALAPPDATA")
 
 # Add overrides and utilities of msys2-compat prioritized at the front of PATH.
 PATH="/opt/msys2-compat/bin:$PATH"
+
+# Check /tmp for cleanup every hour (60 minutes) upon shell logon. Cleanup items
+# that are older than 3 days.
+if [ ! -f /tmp/.msys2-compat-tmp-cleanup ] || [ -n "$(find /tmp/.msys2-compat-tmp-cleanup -mmin +60 2>/dev/null)" ]; then
+  touch /tmp/.msys2-compat-tmp-cleanup
+  find /tmp -mindepth 1 -not -name '.msys2-compat-tmp-cleanup' -mtime +3 -delete
+fi

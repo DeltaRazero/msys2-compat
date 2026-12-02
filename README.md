@@ -57,6 +57,10 @@ git -C /opt/msys2-compat pull
   * [Microsoft Sudo on Windows](https://learn.microsoft.com/en-us/windows/advanced-settings/sudo/)
   * [Gerardo Grignoli's gsudo](https://gerardog.github.io/gsudo/)
 
+* **Automatic cleanup of `/tmp` upon shell logon**
+
+  Logging into a shell will periodically (every hour) check to clean up items in `/tmp` that are older than three days. MSYS2 does not automatic cleanup of this directory on its own.
+
 ### Behavioural changes
 
 * **Symlink support**

@@ -60,6 +60,12 @@ if ! (git config list --global | grep -q "core.symlinks=true"); then
   git config --global core.symlinks true
 fi
 
+# Configure MSYS2's git to enable file system caching for performance boost.
+if ! (git config list --global | grep -q "core.fscache=true"); then
+  info "configuring git to enable file system caching"
+  git config --global core.fscache true
+fi
+
 # Create SSH directory in the Windows user profile home. This needs to be the
 # storage location to prevent ownership errors when natively calling git from
 # Windows shells (CMD or PowerShell).

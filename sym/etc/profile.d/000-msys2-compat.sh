@@ -66,5 +66,6 @@ PATH="/opt/msys2-compat/bin:$PATH"
 # that are older than 3 days.
 if [ ! -f /tmp/.msys2-compat-tmp-cleanup ] || [ -n "$(find /tmp/.msys2-compat-tmp-cleanup -mmin +60 2>/dev/null)" ]; then
   touch /tmp/.msys2-compat-tmp-cleanup
-  find /tmp -mindepth 1 -not -name '.msys2-compat-tmp-cleanup' -mtime +3 -delete
+  find /tmp -type f -not -name '.msys2-compat-tmp-cleanup' -mtime +3 -delete
+  find /tmp -type d -not -name '.msys2-compat-tmp-cleanup' -mtime +3 -exec rm -rf {} +
 fi
